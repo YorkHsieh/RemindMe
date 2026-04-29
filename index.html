@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemindMe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>RemindMe</h1>
+      <p>今天先活下來，明天再談夢想。</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-page="homePage">Home</button>
+      <button class="tab-btn" data-page="calendarPage">Calendar</button>
+      <button class="tab-btn" data-page="completedPage">Completed</button>
+    </nav>
+
+    <section id="homePage" class="page active-page">
+      <section class="stats-box">
+        <div>
+          <h3>今日完成率</h3>
+          <p id="completionRate">0%</p>
+        </div>
+        <div>
+          <h3>今日完成</h3>
+          <p id="completionCount">0 / 0</p>
+        </div>
+      </section>
+
+      <section class="reward-box">
+        <p id="rewardMessage">今天先完成第一件事吧。</p>
+      </section>
+
+      <section class="board">
+        <h2>Important</h2>
+        <div id="importantList" class="task-list"></div>
+
+        <h2>Today</h2>
+        <div id="todayList" class="task-list"></div>
+
+        <h2>This Week</h2>
+        <div id="weekList" class="task-list"></div>
+      </section>
+    </section>
+
+    <section id="calendarPage" class="page">
+      <section class="calendar-board">
+        <div class="calendar-header">
+          <button id="prevMonthBtn">‹</button>
+          <h2 id="calendarTitle">Calendar</h2>
+          <button id="nextMonthBtn">›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+
+        <div class="selected-day-panel">
+          <h3 id="selectedDateTitle">選一個日期</h3>
+          <div id="selectedDateTasks" class="task-list"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="completedPage" class="page">
+      <section class="board">
+        <h2>Completed</h2>
+        <div id="completedList" class="task-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="floating-actions">
+    <button id="openStudyBtn" class="study-fab">Study Plan</button>
+    <button id="openAddBtn" class="fab">＋</button>
+  </div>
+
+  <div id="addModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>新增事項</h2>
+          <p>先記下來，不要再靠腦袋硬扛。</p>
+        </div>
+        <button id="closeAddBtn" class="modal-close">×</button>
+      </div>
+
+      <div class="modal-form">
+        <label>
+          任務名稱
+          <input id="taskInput" type="text" placeholder="例如：微積分作業" />
+        </label>
+
+        <label>
+          截止日期
+          <input id="dateInput" type="date" />
+        </label>
+
+        <label>
+          分類
+          <select id="categoryInput">
+            <option value="Academic">Academic</option>
+            <option value="Personal">Personal</option>
+            <option value="Family">Family</option>
+            <option value="Project">Project</option>
+            <option value="Activity">Activity</option>
+          </select>
+        </label>
+
+        <label class="edit-important-label">
+          <input id="importantInput" type="checkbox" />
+          重要事項
+        </label>
+        <label>
+          重複頻率
+          <select id="repeatInput">
+            <option value="none">不重複</option>
+            <option value="weekly">每週</option>
+            <option value="daily">每天</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelAddBtn" class="cancel-btn">取消</button>
+        <button id="addBtn" class="save-btn">新增</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="studyModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Smart Study Planner</h2>
+          <p>輸入考試資訊，讓它幫你拆複習卡片。</p>
+        </div>
+        <button id="closeStudyBtn" class="modal-close">×</button>
+      </div>
+
+      <div class="modal-form">
+        <label>
+          考試名稱
+          <input id="examNameInput" type="text" placeholder="例如：電磁學期中" />
+        </label>
+
+        <label>
+          考試日期
+          <input id="examDateInput" type="date" />
+        </label>
+
+        <label>
+          範圍數量
+          <input id="chapterCountInput" type="number" min="1" placeholder="例如：8" />
+        </label>
+
+        <label>
+          範圍名稱
+          <input id="chapterLabelInput" type="text" placeholder="例如：Note / Chapter / Unit" />
+        </label>
+
+        <label>
+          熟悉度
+          <select id="confidenceInput">
+            <option value="1">1 - 幾乎沒讀，危</option>
+            <option value="2">2 - 有點印象，但很虛</option>
+            <option value="3" selected>3 - 普通</option>
+            <option value="4">4 - 還算熟</option>
+            <option value="5">5 - 很熟，只要複習</option>
+          </select>
+        </label>
+        <label>
+          總複習天數
+          <input id="reviewDaysInput" type="number" min="1" placeholder="可留空，系統自動判斷" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelStudyBtn" class="cancel-btn">取消</button>
+        <button id="generateStudyBtn" class="save-btn">生成計畫</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>編輯事項</h2>
+          <p>改清楚一點，不然未來的你會罵現在的你。</p>
+        </div>
+        <button id="closeEditBtn" class="modal-close">×</button>
+      </div>
+
+      <div class="modal-form">
+        <label>
+          任務名稱
+          <input id="editTitleInput" type="text" />
+        </label>
+
+        <label>
+          截止日期
+          <input id="editDateInput" type="date" />
+        </label>
+
+        <label>
+          分類
+          <select id="editCategoryInput">
+            <option value="Academic">Academic</option>
+            <option value="Personal">Personal</option>
+            <option value="Family">Family</option>
+            <option value="Project">Project</option>
+            <option value="Activity">Activity</option>
+          </select>
+        </label>
+
+        <label class="edit-important-label">
+          <input id="editImportantInput" type="checkbox" />
+          重要事項
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelEditBtn" class="cancel-btn">取消</button>
+        <button id="saveEditBtn" class="save-btn">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
